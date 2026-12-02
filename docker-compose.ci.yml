@@ -3,8 +3,9 @@ services:
     container_name: chubbyts-framework-skeleton-node-ci
     hostname: chubbyts-framework-skeleton-node-ci
     build:
-      dockerfile: ./docker/production/node/Dockerfile
+      dockerfile: ./docker/node/Dockerfile
       context: ./
+      target: prod
     environment:
       NODE_ENV: production
       SERVER_HOST: '0.0.0.0'
@@ -20,6 +21,6 @@ services:
     ports:
       - '443:443'
     volumes:
-      - ./docker/development/nginx:/etc/nginx/templates
+      - ./docker/nginx:/etc/nginx/templates
     depends_on:
       - node

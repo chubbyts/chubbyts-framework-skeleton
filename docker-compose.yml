@@ -4,8 +4,9 @@ services:
     container_name: chubbyts-framework-skeleton-node
     hostname: chubbyts-framework-skeleton-node
     build:
-      dockerfile: ./docker/development/node/Dockerfile
+      dockerfile: ./docker/node/Dockerfile
       context: ./
+      target: dev
       args:
         USER_ID: ${USER_ID:-1000}
         GROUP_ID: ${GROUP_ID:-1000}
@@ -60,6 +61,6 @@ services:
     ports:
       - '443:443'
     volumes:
-      - ./docker/development/nginx:/etc/nginx/templates
+      - ./docker/nginx:/etc/nginx/templates
     depends_on:
       - node

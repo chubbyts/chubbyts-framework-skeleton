@@ -49,7 +49,7 @@ jobs:
       - name: docker build
         env:
           DOCKER_BUILDKIT: 1
-        run: docker build --build-arg USER_ID=$(id -u) --build-arg GROUP_ID=$(id -u) --build-arg BUILDKIT_INLINE_CACHE=1 -f docker/development/node/Dockerfile . -t node
+        run: docker build --build-arg USER_ID=$(id -u) --build-arg GROUP_ID=$(id -g) --build-arg BUILDKIT_INLINE_CACHE=1 --target dev -f docker/node/Dockerfile . -t node
       - name: pnpm install
         run: docker container run -v ${GITHUB_WORKSPACE}:/app node /bin/bash -c 'source ~/.bashrc && pnpm install'
       - name: pnpm run cs
