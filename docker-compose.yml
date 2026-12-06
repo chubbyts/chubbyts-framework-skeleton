@@ -19,8 +19,9 @@ services:
       LLAMA_BASE_URL: http://host.docker.internal:9931/v1
       # claude: keep .claude.json within the mounted ~/.claude instead of ~/.claude.json
       CLAUDE_CONFIG_DIR: /home/node/.claude
+    # on the loopback interface only (every port): for development only, not reachable from the network
     ports:
-      - '1235:1235'
+      - '127.0.0.1:1235:1235'
     volumes:
       - ${PWD}:/app
       - $SSH_AUTH_SOCK:/ssh-agent
@@ -61,7 +62,7 @@ services:
       NODE_SERVER_HOST: 'node'
       NODE_SERVER_PORT: '1234'
     ports:
-      - '443:443'
+      - '127.0.0.1:443:443'
     volumes:
       - ./docker/nginx:/etc/nginx/templates
     depends_on:
