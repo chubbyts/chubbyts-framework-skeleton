@@ -30,7 +30,7 @@ A minimal skeleton for [chubbyts-framework][5].
  * [@chubbyts/chubbyts-framework-router-path-to-regexp][6]: ^4.2.0
  * [@chubbyts/chubbyts-http][7]: ^3.2.1
  * [@chubbyts/chubbyts-http-error][8]: ^3.6.1
- * [@chubbyts/chubbyts-http-node][9]: ^1.2.1
+ * [@chubbyts/chubbyts-http-node][9]: ^1.2.2
  * [@chubbyts/chubbyts-http-types][10]: ^4.3.1
  * [@chubbyts/chubbyts-log-types][11]: ^3.4.2
  * [@chubbyts/chubbyts-pino-adapter][12]: ^3.4.2
